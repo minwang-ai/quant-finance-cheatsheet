@@ -6,7 +6,7 @@
 
 Having two **integer variables** that both move along an **iterable**, each representing an **index** of the array or string, usually named something like `i` and `j`, or `left` and `right`.
 
-#### Two pointers - case 1: one input, opposite ends -> squeeze
+#### Two pointers - case 1: one input, opposite ends, different direction -> squeeze 
 
 Figure: **Two Pointers** - Case 1
 
@@ -16,15 +16,15 @@ Figure: **Two Pointers** - Case 1
 | Aspect | Details |
 |:---|:---|
 | **Idea**| Start the pointers at the **first and last indices** and **move** them **towards each other** until they **meet**.|
-| **When to use** | **reverse** array/string **in place** (e.g., check palindrome - after reversing, stay the same)|
-| **Complexity** | - Time:  $\color{blue}O(n)$ (where n = arr.length) if we can keep the work **inside each iteration** at  $O(1)$<br> because the pointers start  $n$ away from each other and move at least one step closer in every iteration -> we will never have more than  $O(n)$ **iterations** <br> - Space:  $\color{blue}O(1)$ because we only use two integer variables. |
+| **When to use** | - **reverse** array/string **in place** (e.g., check palindrome - after reversing, stay the same) <br> - Two Sum (e.g., for **sorted** array, check if a **pair** of array elements leads to a **target** sum) |
+| **Complexity** | - Time:  $\color{blue}O(n)$ (where  $n = \text{arr.length}$) if we can keep the work **inside each iteration** at  $O(1)$<br> because the pointers start  $n$ away from each other and move at least one step closer in every iteration -> we will never have more than  $O(n)$ **iterations** <br> - Space:  $\color{blue}O(1)$ because we only use two integer variables. |
 
 
 
 <details>
 <summary>Python</summary>
 
-For array input:
+For <strong>array</strong> input:
 
 ```python
 def fn(arr):
@@ -51,18 +51,19 @@ def fn(arr):
     return ans
 ```
 
-For string input, extra steps: <strong>convert</strong> the string to a <strong>list</strong> before processing and <strong>join</strong> the list back to <strong>string</strong> before returning:
+For <strong>string</strong> input, extra steps: <strong>convert</strong> the string to a <strong>list</strong> before processing and <strong>join</strong> the list back to <strong>string</strong> if returning a string instead of the answer:
 
 ```python
 def fn(s):
     arr = list(s)   # convert the string to a list
+
     ans = INIT
 
     # Step 1. init two pointers: point to first and last element
     left = 0
     right = len(arr) - 1
 
-    # Step 2. loop: at each iteration, move two pointers towards each other
+    # Step 2. loop: at each iteration, move two pointers towards each other, until they meet or cross (== or >)
     while left < right:
         # do some logic here depending on the problem
 
@@ -72,10 +73,11 @@ def fn(s):
         if CONDITION:
             right -= 1
         if CONDITION:
+            # do some logic here
             left += 1
             right -= 1
 
-    return ''.join(arr) # join the list back to string
+    return ''.join(arr) # join the list back to string if not returning ans
 ```
 </details>
 
@@ -84,17 +86,23 @@ def fn(s):
 
 ```cpp
 int fn(vector<int>& arr) {
+    int ans = INIT;
+
     int left = 0;
     int right = static_cast<int>(arr.size()) - 1; // convert to int because std::vector::size() returns an unsigned integer type std::size_t, if arr is empty, std::size_t cannot represent -1 and will leads to a super big number
 
-    int ans = 0;
-
     while (left < right) {
         // do some logic here with left and right pointers, depending on the problem
+
+        // move two pointers closer: choose one or more from three options
         if (CONDITION) {
             left++;
         } 
         if (CONDITION) {
+            right--;
+        }
+        if (CONDITION) {
+            left++;
             right--;
         }
     }
@@ -105,17 +113,17 @@ int fn(vector<int>& arr) {
 </details>
 
 
-#### Two pointers - case 2: two inputs, exhaust both
+#### Two pointers - case 2: two inputs, same ends, same direction -> exhaust both
 
 Figure: **Two Pointers** - Case 2
 
-![Two Pointers - Case 2](figures/two-pointers-case2.jpeg)
+![Two Pointers - Case 2](figures/two-pointers-case2.png)
 
 
 | Aspect | Details |
 |:---|:---|
 | **Idea**| start at the same first index 0, then **move along both inputs simultaneously** until all elements have been checked. |
-| **When to use** | - Check subsequence <br> - Combine two arrays |
+| **When to use** | - **Combine** two arrays <br> - Check **subsequence** (obtained by deleting characters from the original string, while maintaining the relative order of the remaining characters, e.g., "ace" is a subsequence of "abcde" while "aec" is not.) Note: in this case, no need to exhaust the longer array.  |
 | **Complexity** | - Time:  $\color{blue}O(m+n)$ (where $m = \text{arr1.length}$, $n = \text{arr2.length}$) if we can keep the work **inside each iteration** at  $O(1)$<br> because at every iteration, we move at least one pointer forward, and the pointers cannot be moved forward more than $n + m$ times <br> - Space:  $\color{blue}O(1)$ because we only use two integer variables. |
 
 
@@ -138,7 +146,7 @@ def fn(arr1, arr2):
         if CONDITION:
             j += 1
     
-    # Step 4. Optional: loop: iterate through the rest of the elements to make sure both iterables are exhausted, because when the above while loop finishes, one point is at the end, the other pointer might not be at the end. 
+    # Step 4. Optional: loop: iterate through the rest of the elements to make sure both iterables are exhausted, because when the above while loop finishes, one pointer is at the end, the other pointer might not be at the end. 
     # Note that only one of the following loops would run in reality.
     while i < len(arr1):
         # Do some logic here
@@ -164,9 +172,10 @@ int fn(vector<int>& arr1, vector<int>& arr2) {
         // do some logic here
         if (CONDITION) {
             i++;
-        } else {
+        } 
+        if (CONDITION) {
             j++;
-        }
+        } 
     }
 
     while (i < arr1.size()) {
@@ -186,11 +195,169 @@ int fn(vector<int>& arr1, vector<int>& arr2) {
 
 ####  Two pointers - other cases
 
-| Cases| When to use|
-|:---|:---|
-| starting the pointers at **different indices**, instead of first and last index|	
-| only be **one input** array/string, but we still initialize both pointers at the first index and move both forward, e.g., fast slow pointer |
+| Cases| Details| When to use|
+|:---|:---|:---|
+| case 1 variant | starting the pointers at **different indices**, instead of the first and last index|	
+| case 2 variant: **one** input, same ends, same direction | initialize both pointers at the first index and move both forward in different speed, e.g., **fast slow** pointer |
 | three pointers|
+
+
+### Sliding Window
+
+
+Figure: **Subarray (window)** - **idea**
+* Use a variable `curr` to **track** and **matain** the current **constraint metric** (no need to maintain a separate additional array).
+* Use **two pointers** (`left` and `right`) to represent the **bounds** of the current **valid window**
+    * "sliding" the window along the input to the **right** until it **reaches the end** of the input. The window's size is constantly changing.
+        * The window grows as **large** as it can until it's **invalid** (add elements to the window from the right by incrementing `right`)
+        * and then **shrinks** until it's **valid** once more (remove elements from the leftmost by incrementing `left`)
+  
+
+
+![Subarray](figures/subarray.png)
+
+| Steps: Analyze the **problem description** when it involves **subarrays/substrings** | Indications to use sliding window | Note|
+|:---|:---|:---|
+| Check  if 1. define **criteria** that make a subarray **valid**.| 1. Identify a **constraint metric** (attribute) of a subarray <br>(e.g., sum of subarray, the number of unique elements, the frequency of a specific element) <br><br>2.  Identify a **numeric restriction** on the constraint metric <br>(e.g, <= k, has most $n$ "X").| Note that the constraint metric **must** be **monotonic** <br>– meaning if it’s invalid for a certain `left`, `right`, **increment** `left` can only make it more **valid**. There is no way for us to ever have a valid window again if we keep the leftmost item because if we were to add any more elements from the right, the metric would only get more invalid. |
+| Check  if 2. ask to **find valid subarrays** in some way. | common tasks:<br>- **find the best valid** subarray (e.g., longest).  <br>- find **the number of** valid subarrays. |
+
+
+
+
+| Compute Tasks | How to Update `ans` |
+| :--- | :--- |
+| The **length** of **subarray** | `ans = right - left + 1` |
+| The **number** of **subarrays** | Fix the right bound and then choose any value between `left` and `right` inclusive for the left bound. Therefore, the number of valid windows ending at index `right` is equal to the **size** of the window; **accumulate** it for **each valid window**: <br>`ans += right - left + 1` |
+
+
+
+#### Sliding window - case 1: dynamic size - longest subarray 
+
+| Aspect | Details |
+|:---|:---|
+| **When to use** | find the **longest** subarray when the subarray size is not fixed|
+| **Note** | If we need to find the **MAXIMUM** window, we never reduce its size - either increase the size of the window or remain the same (use the **if statement** instead of the **while loop**).|
+| **Complexity** | - Time:  $\color{blue}O(n)$ (where $n$ = arr.length) if we can keep the work **inside** each window at $O(1)$<br> because a sliding window guarantees a maximum of $2n$ window iterations - For loop: the right pointer will move $n$times; while loop is inside for loop: can only iterate n times in total for the entire algorithm - amortized in $O(1)$  <br> - Space:  $\color{blue}O(1)$ because we only use integer variables. |
+
+<details>
+<summary>Python</summary>
+
+```python
+def fn(arr):
+    left = 0  # init two pointer bounds: left = right = 0, the first subarray is just the first element of the array
+    ans = init_value  # 0 if ask for max length     
+    curr = init_value # track current constraint metric
+
+    for right in range(len(arr)): # at each iteration: expand the window to the right one step at a time until it reaches the end of the input array
+        curr += arr[right] # update current metric (e.g., += arr[right], *= arr[right])
+
+        while WINDOW_IS_INVALID: # keep removing elements at arr[left] from the window, until the window -> valid again 
+            curr -= arr[left] # update current metric
+            left += 1 
+        # do some logic to update ans when the current window is valid
+    
+    return ans 
+```
+</details>
+
+<details>
+<summary>C++</summary>
+
+```cpp
+int fn(vector<int>& arr) {
+    int left = 0, ans = 0, curr = 0;
+
+    for (int right = 0; right < arr.size(); right++) {
+        // do some logic here to add arr[right] to curr
+
+        while (WINDOW_CONDITION_BROKEN) {
+            // remove arr[left] from curr
+            left++;
+        }
+
+        // update ans
+    }
+
+    return ans;
+}
+```
+</details>
+
+
+#### Sliding window - case 3: fix window size k
+
+| Aspect | Details |
+|:---|:---|
+| **When to use** | whenever the window size is **fixed**|
+| **Complexity** | - Time:  $\color{blue}O(n)$ (where $n$ = arr.length) because in for loop, single pass: the total for loop iterations = arr.length = $n$ <br> - Space:  - $\color{blue}O(1)$ because we only use **integer** variables; $\color{blue}O(k)$ if we use **hashset/hashmap** to store the current window|
+
+<details>
+<summary>Python</summary>
+
+```python
+def fn(arr, k):
+    curr = init_value # track current constraint metric (e.g., 0 for sum of subarray) or the window itself (e.g., set(), defaultdict(int))
+
+    # Step 1. Build the first window of size k    
+    for right in range(k):
+        # Do some logic to calculate curr for the first window  
+    ans = curr # probably equal to curr here depending on the problem
+   
+    # Step 2. Iterate over the remaining windows, at each iteration:
+    for right in range(k, len(arr)):
+        # 2.1 update curr when add one element on the right (at index i)
+        curr += arr[right]         # If curr is sum of subarray
+        #curr.add(arr[right])      # If curr is a hashset/hashmap
+
+        # 2.2 update curr when remove one element at the leftmost (index i-k) to maintain the fixed window size k.
+        curr -= arr[right-k]    
+        #curr.remove(arr[right-k])     
+       
+        # 2.3 do some logic to update ans
+
+    return ans      
+```
+</details>
+
+<details>
+<summary>C++</summary>
+
+```cpp
+return_type fn(arr, k) {
+    data_type curr = init_value // track the constraint metric for the current window or track the the window itself, e.g., sum of subarray; set()
+
+    // 1. Build the first window     
+    for (int right = 0; right < k; right++) {
+        // Do some logic to calculate curr for the first window
+    }
+
+    int ans = curr // probably equal to curr here depending on the problem
+       
+    // 2. Iterate over the remaining windows
+    for (int right = k; right < arr.size(); right++) {
+        // 2.1 add one element on the right (at index i)
+        curr += arr[right]
+        //curr.insert(arr[right])      // If curr is a hashset/hashmap
+        // 2.2 remove one element on the left (at index i-k) to maintain the fixed window size k.
+        curr -= arr[right-k]    
+        //curr.erase(arr[right-k])    
+        
+        //do some logic to update ans from curr
+    }     
+
+    return ans; 
+}  
+```
+</details>
+
+#### Subarrays/ Substrings VS Subsequences VS Subsets
+
+| | Subarrays/substrings | Subsequences | Subsets |
+| :--- | :--- | :--- | :--- |
+| **Definition** | A **contiguous** section of an array or string, defined by **two pointers**, **left** and **right** bound. All the elements must be **adjacent** to each other in the original array and in their **original order**. | A set of elements of an array/string that keeps the same relative order but doesn't need to be contiguous (elements don't need to be adjacent in the original array). | Any set of elements from the original array or string. The order and whether the elements are adjacent don't matter, so we can sort the input array. |
+| **Related Concepts**| **Valid** subarray: defined by the **problem description**, e.g., sum < k <br> - A **constraint metric** (attribute)  <br> - **numeric restriction** on the constraint metric.|
+| **Common Technique** <br> - When to Use | **Consider sliding window** if a problem has explicit **constraints** and asks to **find**: <br>• the **best** **valid** subarray <br> • **the number of valid** subarrays <br>• Minimum or maximum length<br>• Number of subarrays/substrings<br>• Max or minimum sum<br><br>**Consider building a prefix sum** if a problem's input is an integer array and you need to calculate multiple subarray sums. | • Two pointers (when two input arrays/strings are given)<br>• Dynamic programming | • Backtracking |
+| **Extra Note** | The size of a subarray between `i` and `j` (inclusive), and the number of subarrays that end at `j` starting from `i` or later, are both `(j - i + 1)`. | | If a problem involves subsequences, but the order of the subsequence doesn't actually matter (e.g., the sum of subsequences), then you can treat it the same as a subset. |
 
 ## Linked List
 
