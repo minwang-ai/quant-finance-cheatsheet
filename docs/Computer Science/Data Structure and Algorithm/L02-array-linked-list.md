@@ -122,3 +122,13 @@ $_{(a)}$ means amortized.
 | Compare two strings | O(min(n, m)) worst-case when a difference is found late or strings share a long prefix; O(n) if equal length n | O(min(n, m)) worst-case when a difference is found late or strings share a long prefix; O(n) if equal length n |
 | Bounds checking | `s[i]` raises `IndexError` if out of range | `s[i]` does not guarantee bounds checking; `s.at(i)` checks and throws `std::out_of_range` |
 | When to use | Text processing; safe sharing because strings cannot be modified in place | Text processing when in-place modification and mutable character sequences are useful |
+
+
+## Leetcode Problem Patterns
+
+### Subarrays vs Subsequences vs Subsets
+| Term | Definition | Common Technique | Extra Note |
+| :--- | :--- | :--- | :--- |
+| **Subarrays / Substrings** | A **contiguous sequence** of elements within an array or string. | - **Consider sliding window:** If a problem has explicit constraints, and/or asks for:<br>  - Min or max length<br>  - Number of subarrays/substrings<br>  - Max or min sum<br>- **Consider prefix sum:** If input is an integer array and you need to calculate multiple subarray sums. | **Size** of a subarray between `i` and `j` (inclusive), and **number of subarrays** ending at `j` starting from `i` or later, are both `(j - i + 1)`. |
+| **Subsequences** | a set of elements of an array/string that keeps the **same relative order** but **doesn't need** to be **contiguous** in the original array. | - **Two pointers** (when two input arrays/strings are given)<br>- **Dynamic programming** | — |
+| **Subsets** | Any set of elements from the original array or string. The **order** and if the elements being  **adjacent** doesn't matter so we can **sort** the input array | - **Backtracking** | If a problem involves subsequences where order doesn't matter (e.g., sum of subsequences), treat it as a subset. |

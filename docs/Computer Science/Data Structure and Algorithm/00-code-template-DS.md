@@ -197,21 +197,21 @@ int fn(vector<int>& arr1, vector<int>& arr2) {
 
 | Cases| Details| When to use|
 |:---|:---|:---|
-| case 1 variant | starting the pointers at **different indices**, instead of the first and last index|	
+| case 1 variant: one input | starting the pointers at **different indices**, instead of the first and last index|	
 | case 2 variant: **one** input, same ends, same direction | initialize both pointers at the first index and move both forward in different speed, e.g., **fast slow** pointer |
-| three pointers|
+| **three** pointers|
 
 
 ### Sliding Window
 
 
 Figure: **Subarray (window)** - **idea**
-* Use a variable `curr` to **track** and **matain** the current **constraint metric** (no need to maintain a separate additional array).
-* Use **two pointers** (`left` and `right`) to represent the **bounds** of the current **valid window**
-    * "sliding" the window along the input to the **right** until it **reaches the end** of the input. The window's size is constantly changing.
-        * The window grows as **large** as it can until it's **invalid** (add elements to the window from the right by incrementing `right`)
-        * and then **shrinks** until it's **valid** once more (remove elements from the leftmost by incrementing `left`)
-  
+
+- Use a variable `curr` to **track** and **maintain** the current **constraint metric** (no need to maintain a separate additional array).
+- Use **two pointers** (`left` and `right`) to represent the **bounds** of the current **valid window**:
+    - Slide the window along the input to the **right** until it **reaches the end**. The window's size is constantly changing.
+        - The window grows as **large** as it can until it's **invalid** (add elements to the window from the right by incrementing `right`).
+        - Then it **shrinks** until it's **valid** once more (remove elements from the leftmost by incrementing `left`).
 
 
 ![Subarray](figures/subarray.png)
